@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# cuwo — launch a real TUI agent in a persistent psmux session.
+#
+#   cuwo claude                     # new session in the current directory, attach
+#   cuwo --cwd ~/proj claude        # choose the working directory
+#   cuwo codex --model o3           # extra args are passed through to the agent
+#   cuwo ls                         # list sessions (same ones the web dashboard sees)
+#   cuwo attach cuwo-claude-153012-42
+#   cuwo kill cuwo-claude-153012-42
+#   cuwo web                        # start the dashboard on 127.0.0.1:8787
+#
+# Detach without killing the agent: Ctrl-B, then d (tmux default).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [ -n "${PSMUX_BIN:-}" ]; then
+  :
+elif [ -x "${HOME}/.local/bin/psmux.exe" ]; then
+  PSMUX_BIN="${HOME}/.local/bin/psmux.exe"
+elif command -v psmux >/dev/null 2>&1; then
+  PSMUX_BIN="$(command -v psmux)"
+elif [ -x "${HOME}/.cargo/bin/psmux.exe" ]; then
+  PSMUX_BIN="${HOME}/.cargo/bin/psmux.exe"
+else
+  echo "cuwo: psmux not found. Install it or set PSMUX_BIN." >&2
+  exit 1
+fi
+
+usage() {
+  cat <<'EOF'
+usage:
+  cuwo [--cwd <dir>] <agent> [args...]   start a session in <dir> and attach
+  cuwo ls                                list sessions
+  cuwo attach <session>                  attach to an existing session
+  cuwo kill <session>                    kill a session
+  cuwo web                               start the web dashboard (127.0.0.1:8787)
+
+examples:
+  cuwo claude
+  cuwo --cwd ~/projects/demo claude --resume
+  cuwo codex --model o3
+EOF
+}
+
+cwd="$PWD"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -C|--cwd|--dir)
+      shift
+      [ $# -ge 1 ] || { echo "cuwo: --cwd needs a directory" >&2; exit 1; }
+      cwd="$1"
+      shift
+      ;;
+    --cwd=*)
+      cwd="${1#*=}"
+      shift
+      ;;
+    -h|--help|help)
+      usage
+      exit 0
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
+command="${1:-}"
+case "$command" in
+  "")
+    usage
+    ;;
+  ls|list)
+    exec "$PSMUX_BIN" list-sessions
+    ;;
+  attach)
+    shift
+    [ $# -ge 1 ] || { echo "usage: cuwo attach <session>" >&2; exit 1; }
+    exec "$PSMUX_BIN" attach -t "$1"
+    ;;
+  kill)
+    shift
+    [ $# -ge 1 ] || { echo "usage: cuwo kill <session>" >&2; exit 1; }
+    exec "$PSMUX_BIN" kill-session -t "$1"
+    ;;
+  web|dashboard)
+    exec node "$ROOT/src/server.mjs"
+    ;;
+  *)
+    agent="$1"
+    shift
+    args="$*"
+
+    if [ ! -d "$cwd" ]; then
+      echo "cuwo: directory not found: $cwd" >&2
+      exit 1
+    fi
+    # psmux wants a Windows-style path when running under Git Bash.
+    cwd_win="$(cd "$cwd" && (pwd -W 2>/dev/null || pwd))"
+
+    name="cuwo-${agent}-$(date +%H%M%S)-$((RANDOM % 100))"
+    # If cuwo itself was started from inside another Claude Code session, the
+    # pane would inherit CLAUDECODE / CLAUDE_CODE_* and the nested CLI may
+    # refuse to start. Strip those before launching the real agent.
+    sanitize='for v in $(env | grep -oE "^CLAUDE[A-Z0-9_]*"); do unset "$v"; done'
+
+    # Claude Code locates Git Bash through this variable. It is unset when the
+    # psmux server was started from cmd, so pin it to the bash running us.
+    git_bash_win=""
+    if command -v cygpath >/dev/null 2>&1; then
+      git_bash_win="$(cygpath -w "$(command -v bash)" 2>/dev/null || true)"
+    fi
+    agent_env=""
+    if [ -n "$git_bash_win" ]; then
+      agent_env="export CLAUDE_CODE_GIT_BASH_PATH='${git_bash_win}'; "
+    fi
+
+    "$PSMUX_BIN" new-session -d -s "$name" -c "$cwd_win"
+    sleep 0.4
+    # exec so the pane exits (and the session disappears from the dashboard)
+    # as soon as the agent process ends, instead of leaving an empty shell.
+    if [ -n "$args" ]; then
+      "$PSMUX_BIN" send-keys -t "$name" -l -- "$sanitize; ${agent_env}exec $agent $args"
+    else
+      "$PSMUX_BIN" send-keys -t "$name" -l -- "$sanitize; ${agent_env}exec $agent"
+    fi
+    "$PSMUX_BIN" send-keys -t "$name" Enter
+
+    echo "cuwo: started $name in $cwd_win"
+    echo "cuwo: dashboard http://127.0.0.1:8787/?session=$name"
+    exec "$PSMUX_BIN" attach -t "$name"
+    ;;
+esac

@@ -1,0 +1,1041 @@
+:root {
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --panel-2: #111111;
+  --border: #1f1f1f;
+  --border-strong: #2e2e2e;
+  --text: #f5f5f5;
+  --muted: #8f8f8f;
+  --faint: #5c5c5c;
+  --hover: #161616;
+  --active: #1e1e1e;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+
+.app-shell {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.sidebar.ant-layout-sider {
+  background: #000000;
+  border-right: 1px solid #151515;
+}
+
+.sidebar .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar-brand {
+  padding: 20px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 0 4px;
+}
+
+.brand-mark {
+  color: #f5f5f5;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.brand-sub {
+  color: #6b6b6b;
+  font-size: 10.5px;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* Grok-style solid light button */
+.sidebar .ant-btn-primary {
+  height: 38px;
+  color: #0a0a0a;
+  font-weight: 600;
+  background: #f5f5f5;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.sidebar .ant-btn-primary:not(:disabled):hover {
+  color: #0a0a0a !important;
+  background: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+}
+
+.sidebar .ant-btn-primary:focus,
+.sidebar .ant-btn-primary:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar-search {
+  padding: 0 14px 10px;
+}
+
+.sidebar-search .ant-input-affix-wrapper {
+  height: 34px;
+  padding: 0 12px;
+  background: #121212;
+  border-color: transparent;
+  border-radius: 999px;
+}
+
+.sidebar-search .ant-input-affix-wrapper:hover,
+.sidebar-search .ant-input-affix-wrapper-focused {
+  border-color: #303030;
+  box-shadow: none;
+}
+
+.sidebar-search .ant-input {
+  color: #e5e5e5;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+.sidebar-search .ant-input::placeholder {
+  color: #6b6b6b;
+}
+
+.session-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.session-list::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.session-list .ant-empty {
+  margin: 32px 0;
+}
+
+.session-list .ant-empty-image {
+  height: 44px;
+  opacity: 0.4;
+}
+
+.session-list .ant-empty-description {
+  color: #5c5c5c;
+  font-size: 12px;
+}
+
+/* Ant Design X Conversations, flattened to Grok's quiet rail */
+.sidebar .ant-conversations-item {
+  margin: 1px 0;
+  padding: 8px 10px;
+  color: #a3a3a3;
+  border-radius: 10px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sidebar .ant-conversations-item:hover {
+  color: #e5e5e5;
+  background: var(--hover);
+}
+
+.sidebar .ant-conversations-item-active,
+.sidebar .ant-conversations-item-active:hover {
+  color: var(--text);
+  background: var(--active);
+}
+
+.sidebar .ant-conversations-group-title {
+  padding: 14px 10px 6px;
+  color: #6b6b6b;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.sidebar .ant-conversations-menu-icon {
+  color: #8f8f8f;
+}
+
+/* agent identity */
+.agent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #b3b3b3;
+  font-family: var(--mono);
+  line-height: 1;
+  background: #151515;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.agent-icon > svg {
+  width: 68%;
+  height: 68%;
+}
+
+.agent-icon .anticon {
+  font-size: 12px;
+}
+
+.agent-letter {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.agent-claude { color: #d97757; }
+.agent-codex { color: #f5f5f5; }
+.agent-pi { color: #e5e5e5; }
+.agent-pi .agent-letter { font-size: 13px; }
+.agent-gemini { color: #8ab4f8; }
+.agent-grok { color: #f5f5f5; }
+.agent-deepseek { color: #4d6bfe; }
+.agent-qwen { color: #a78bfa; }
+.agent-cursor { color: #f5f5f5; }
+.agent-copilot { color: #b3b3b3; }
+.agent-aider { color: #d4d4d4; }
+.agent-cline { color: #d4d4d4; }
+.agent-windsurf { color: #67e8f9; }
+.agent-kimi { color: #d4d4d4; }
+.agent-ollama { color: #e5e5e5; }
+.agent-opencode { color: #8f8f8f; }
+.agent-shell { color: #8f8f8f; }
+.agent-other { color: #b3b3b3; }
+.agent-unknown { color: #8f8f8f; }
+
+.agent-badge {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.agent-badge .dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.sidebar .ant-conversations-item-active .agent-badge .dot {
+  box-shadow: 0 0 0 2px var(--active);
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4d4d4d;
+}
+
+.dot-waiting { background: #f0a92e; }
+.dot-running { background: #93c5fd; }
+.dot-idle    { background: #4ade80; }
+.dot-done    { background: #525252; }
+.dot-error   { background: #f87171; }
+.dot-unknown { background: #4d4d4d; }
+
+/* label content only; the item chrome comes from Ant Design X Conversations */
+.conv-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.conv-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ededed;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.conv-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #737373;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.conv-cwd {
+  color: #8a8a8a;
+  margin-right: 4px;
+}
+
+.conv-cwd::after {
+  content: '·';
+  margin-left: 4px;
+  color: #4a4a4a;
+}
+
+.elapsed {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #8f8f8f;
+}
+
+.notify-button.ant-btn {
+  align-self: flex-start;
+  height: 22px;
+  padding: 0;
+  color: #8f8f8f;
+  font-size: 11.5px;
+}
+
+.notify-button.ant-btn:hover {
+  color: #f5f5f5 !important;
+}
+
+.session-conversations {
+  width: 100%;
+}
+
+.sidebar-footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 18px 14px;
+  border-top: 1px solid #151515;
+}
+
+.sidebar-footer .ant-badge-status-text {
+  color: #8f8f8f;
+  font-size: 11.5px;
+}
+
+.center-small {
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+/* ── main / chat ───────────────────────────────────────────────────────── */
+
+.main.ant-layout {
+  height: 100vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.chat-header.ant-layout-header {
+  flex: none;
+  height: 56px;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: #000000;
+  border-bottom: 1px solid #141414;
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chat-title > * {
+  flex: none;
+}
+
+.session-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f0f0f0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.chat-title .ant-tag {
+  margin: 0;
+  padding: 0 9px;
+  color: #a3a3a3 !important;
+  font-size: 11px;
+  line-height: 20px;
+  background: #141414 !important;
+  border-color: #262626 !important;
+  border-radius: 999px;
+}
+
+.chat-title .ant-badge-status-text {
+  color: #8f8f8f;
+  font-size: 11.5px;
+}
+
+.header-actions .ant-btn {
+  color: #8f8f8f;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.header-actions .ant-btn:not(:disabled):hover {
+  color: #f5f5f5 !important;
+  background: #171717 !important;
+  border-color: transparent !important;
+}
+
+.header-actions .header-close.ant-btn-dangerous {
+  color: #8f8f8f;
+}
+
+.header-actions .header-close.ant-btn-dangerous:not(:disabled):hover {
+  color: #f87171 !important;
+  background: #1a1111 !important;
+}
+
+.chat-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 8px;
+  display: flex;
+}
+
+.terminal-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.terminal-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 8px 10px 12px;
+  background: #050505;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ── in-terminal search & jump-to-bottom ───────────────────────────────── */
+
+.term-search {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: #111111;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+.term-search .ant-input {
+  width: 180px;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+.term-jump.ant-btn {
+  color: #d4d4d4;
+  background: #111111;
+  border-color: #2a2a2a;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.term-jump.ant-btn:hover {
+  color: #ffffff !important;
+  background: #1a1a1a !important;
+  border-color: #3a3a3a !important;
+}
+
+.terminal-host .xterm,
+.terminal-host .xterm-viewport,
+.terminal-host .xterm-screen {
+  height: 100%;
+}
+
+/* xterm 自带一条原生滚动条；隐藏它，保留滚轮回看 scrollback。 */
+.terminal-host .xterm-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.terminal-host .xterm-viewport::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+/* ── welcome ───────────────────────────────────────────────────────────── */
+
+.welcome {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.welcome .ant-welcome {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.welcome .ant-welcome-content-wrapper {
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome .ant-welcome-title-wrapper {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.welcome .ant-welcome-extra {
+  margin-inline-start: 0;
+}
+
+.welcome .ant-welcome-icon {
+  height: auto;
+}
+
+.welcome-mark {
+  color: #f5f5f5;
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin-bottom: 4px;
+}
+
+.welcome .ant-welcome-title {
+  color: #f5f5f5 !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+}
+
+.welcome .ant-welcome-description {
+  color: #8a8a8a !important;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.welcome .ant-welcome-extra {
+  margin-top: 10px;
+}
+
+.welcome-actions {
+  justify-content: center;
+}
+
+.welcome-actions .ant-btn {
+  height: 36px;
+  color: #d4d4d4;
+  background: #111111;
+  border-color: #262626;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.welcome-actions .ant-btn:hover {
+  color: #ffffff !important;
+  background: #1a1a1a !important;
+  border-color: #3a3a3a !important;
+}
+
+.welcome-actions .ant-btn-primary {
+  color: #0a0a0a;
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+}
+
+.welcome-actions .ant-btn-primary:hover {
+  color: #0a0a0a !important;
+  background: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+}
+
+.welcome-actions .ant-btn-primary .agent-icon,
+.agent-presets .ant-btn-primary .agent-icon {
+  background: transparent;
+}
+
+/* ── composer ──────────────────────────────────────────────────────────── */
+
+.composer {
+  flex: none;
+  padding: 8px 16px 16px;
+  background: #000000;
+}
+
+/* Mainstream chat width: the composer floats in a centered column. */
+.composer-inner {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.composer-keys {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.composer-keys .ant-btn {
+  height: 26px;
+  padding: 0 10px;
+  color: #8f8f8f;
+  font-size: 11px;
+  background: transparent;
+  border-color: #242424;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.composer-keys .ant-btn:not(:disabled):hover {
+  color: #e5e5e5 !important;
+  background: #141414 !important;
+  border-color: #3a3a3a !important;
+}
+
+.composer-hint {
+  color: #5c5c5c;
+  font-size: 11px;
+}
+
+.composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Ant Design X Sender, turned into a Grok-style pill */
+.composer .ant-sender {
+  background: #111111 !important;
+  border-radius: 26px;
+  box-shadow: none;
+}
+
+.composer .ant-sender::after {
+  border-color: #262626;
+  border-width: 1px;
+  border-radius: 26px;
+}
+
+.composer .ant-sender:focus-within {
+  border-color: #3a3a3a;
+  box-shadow: none;
+}
+
+.composer .ant-sender:focus-within::after {
+  border-color: #3a3a3a;
+  border-width: 1px;
+}
+
+.composer .ant-sender .ant-input,
+.composer .ant-sender textarea {
+  color: #f5f5f5;
+  background: transparent;
+  font-size: 13.5px;
+}
+
+.composer .ant-sender .ant-input::placeholder,
+.composer .ant-sender textarea::placeholder {
+  color: #6b6b6b;
+}
+
+.composer .ant-sender-actions-btn {
+  width: 32px;
+  height: 32px;
+  color: #0a0a0a;
+  background: #f5f5f5;
+  border-radius: 50%;
+}
+
+.composer .ant-sender-actions-btn:not(:disabled):hover {
+  color: #0a0a0a !important;
+  background: #e5e5e5 !important;
+}
+
+.composer .ant-sender-actions-btn-disabled {
+  color: #6b6b6b;
+  background: #1e1e1e;
+}
+
+.composer .ant-sender-actions-btn-loading-button {
+  color: #0a0a0a;
+  background: #f5f5f5;
+  border-radius: 50%;
+}
+
+/* ── new session modal ─────────────────────────────────────────────────── */
+
+.new-form {
+  width: 100%;
+}
+
+.agent-presets {
+  display: flex;
+  gap: 8px;
+}
+
+.agent-presets .ant-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+}
+
+.agent-presets .ant-btn-primary {
+  color: #0a0a0a;
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+}
+
+.agent-presets .ant-btn-primary:not(:disabled):hover {
+  color: #0a0a0a !important;
+  background: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+}
+
+.new-form .ant-input {
+  margin-top: 6px;
+}
+
+/* Inputs inside a Space.Compact must not add their own top margin. */
+.new-form .ant-space-compact {
+  margin-top: 6px;
+}
+
+.new-form .ant-space-compact .ant-input {
+  margin-top: 0;
+}
+
+.dir-list {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid #242424;
+  border-radius: 12px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dir-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #b3b3b3;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.dir-item:hover {
+  background: #161616;
+}
+
+.dir-item:focus-visible {
+  outline: 1px solid #4d4d4d;
+}
+
+.dir-item .anticon {
+  color: #8f8f8f;
+}
+
+.dir-hint {
+  color: #6b6b6b;
+  font-size: 11.5px;
+  word-break: break-all;
+}
+
+/* ── responsive ────────────────────────────────────────────────────────── */
+
+/* The same sidebar body is rendered inside an antd Drawer on narrow screens. */
+.sidebar-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #000000;
+}
+
+@media (max-width: 767px) {
+  .chat-header.ant-layout-header {
+    height: 52px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .menu-button.ant-btn {
+    flex: none;
+    color: #dbe4ef;
+  }
+
+  .chat-title {
+    flex: 1;
+    gap: 6px;
+  }
+
+  /* Save header space: the status dot alone is enough on a phone. */
+  .chat-title .ant-badge {
+    display: none;
+  }
+
+  .session-title {
+    font-size: 13px;
+  }
+
+  .chat-body {
+    padding: 6px;
+  }
+
+  .terminal-host {
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .composer {
+    padding: 8px;
+  }
+
+  .composer-keys {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: 8px;
+  }
+
+  .composer-keys .ant-space {
+    flex-wrap: nowrap;
+  }
+
+  .header-close .btn-label {
+    display: none;
+  }
+
+  /* Keep just the essentials on a phone: search + close. */
+  .header-refresh,
+  .header-interrupt {
+    display: none !important;
+  }
+
+  .welcome {
+    padding: 20px;
+  }
+
+  .welcome-mark {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 991px) {
+  .chat-header.ant-layout-header {
+    padding: 0 12px;
+  }
+
+  .chat-body {
+    padding: 8px;
+  }
+
+  .composer {
+    padding: 8px 10px 12px;
+  }
+
+  .composer-hint {
+    display: none;
+  }
+}
+
+/* ── command palette (cmdk) ─────────────────────────────────────────────── */
+
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+[cmdk-dialog] {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 1101;
+  width: min(600px, 92vw);
+  transform: translateX(-50%);
+}
+
+.cuwo-palette {
+  overflow: hidden;
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+}
+
+.cuwo-palette [cmdk-input] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 18px;
+  color: #f5f5f5;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #1f1f1f;
+  outline: none;
+}
+
+.cuwo-palette [cmdk-input]::placeholder {
+  color: #6b6b6b;
+}
+
+.cuwo-palette [cmdk-list] {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+
+.cuwo-palette [cmdk-group-heading] {
+  padding: 12px 10px 4px;
+  color: #6b6b6b;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.cuwo-palette [cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  color: #c9c9c9;
+  font-size: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cuwo-palette [cmdk-item][data-selected='true'] {
+  color: #ffffff;
+  background: #1e1e1e;
+}
+
+.cuwo-palette [cmdk-item][data-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cuwo-palette [cmdk-empty] {
+  padding: 22px;
+  color: #6b6b6b;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.palette-session {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-meta {
+  margin-left: auto;
+  color: #6b6b6b;
+  font-size: 11px;
+}
+
+.palette-kbd {
+  margin-left: auto;
+  padding: 0 5px;
+  color: #8f8f8f;
+  font-size: 10.5px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 5px;
+}
+
+.palette-footer {
+  display: flex;
+  gap: 14px;
+  padding: 9px 16px;
+  color: #6b6b6b;
+  font-size: 10.5px;
+  border-top: 1px solid #1a1a1a;
+}
